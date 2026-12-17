@@ -64,18 +64,6 @@ local function DeepCopy<T>(value: T): T
 	return copy :: any
 end
 
---- Fills in actions that exist in the defaults but are missing from saved settings,
---- so players with old saves still get keybinds that were added later.
-local function Reconcile(target: { [any]: any }, defaults: { [any]: any })
-	for key, value in defaults do
-		if target[key] == nil then
-			target[key] = DeepCopy(value)
-		elseif type(value) == "table" and type(target[key]) == "table" then
-			Reconcile(target[key], value)
-		end
-	end
-end
-
 --- Keyboard profile for mouse and keyboard, Controller profile for gamepads.
 --- Touch keeps whatever profile was active, touch buttons work on both.
 local function GetKeybindType(inputType: Enum.UserInputType): string?
@@ -150,10 +138,8 @@ end
 
 
 --- Loads a player's saved keybinds. Pass nil to use the defaults.
---- Missing actions are filled in from the defaults.
 function module.Load(settings: Settings?)
 	keybindSettings = DeepCopy(settings or defaultSettings)
-	Reconcile(keybindSettings, defaultSettings)
 	SetUpKeybinds()
 end
 

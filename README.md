@@ -39,7 +39,7 @@ end)
 | --- | --- |
 | `Init(defaults?)` | Call once. Uses `KeybindsConfig` unless you pass your own defaults. |
 | `signal` | Fires `(actionName, inputState, inputObject)` for every bound action. |
-| `Load(settings?)` | Loads saved keybinds. Missing actions are filled in from the defaults. `nil` loads the defaults. |
+| `Load(settings?)` | Loads saved keybinds. `nil` loads the defaults. |
 | `Rebind(actionName, key)` | Changes one action's key in the active profile. Returns `false` if the key or action is invalid. |
 | `SetEnabled(actionName, enabled)` | Stops or resumes an action without unbinding it. |
 | `SetTouchButton(actionName, enabled)` | Shows an on-screen button for the action on touch devices. |
@@ -71,6 +71,12 @@ Use `Enum.KeyCode.None` for an action with no key yet (`Unknown` from older save
 Input only exists on the client, so this module runs on the client. If an action
 affects other players (an emote others can see, an ability), send it to the server
 with a RemoteEvent and check it there.
+
+## Saving
+
+The module doesn't save anything. Send `Export()` to the server, check it, and save it with your own data system. Load it back with `Load(saved)` on the next join.
+
+If you add new actions later, make sure your data system fills them in for old saves (for example with ProfileStore's `Reconcile()`), or they won't be bound for those players.
 
 ## License
 
