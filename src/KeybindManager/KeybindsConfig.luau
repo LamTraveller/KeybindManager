@@ -15,9 +15,9 @@ return {
 		},
 
 		["Tool"] = {
-			-- Both on F on purpose, both actions fire
-			["Vision"] = Enum.KeyCode.F,
-			["Berserk"] = Enum.KeyCode.F,
+			-- Both on E on purpose, both actions fire
+			["Interact"] = Enum.KeyCode.E,
+			["Pick Up"] = Enum.KeyCode.E,
 		},
 
 		["Interface"] = {
@@ -41,8 +41,8 @@ return {
 		},
 
 		["Tool"] = {
-			["Vision"] = Enum.KeyCode.DPadUp,
-			["Berserk"] = Enum.KeyCode.DPadUp,
+			["Interact"] = Enum.KeyCode.ButtonX,
+			["Pick Up"] = Enum.KeyCode.ButtonX,
 		},
 
 		["Interface"] = {

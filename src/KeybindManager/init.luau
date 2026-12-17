@@ -130,7 +130,7 @@ local function SetUpKeybinds()
 				warn(string.format("Invalid key %s for %s, skipping // %s", tostring(key), actionName, script.Name))
 				continue
 			end
-			-- Shared keys are allowed on purpose: if Vision and Berserk are both on F, both still work
+			-- Shared keys are allowed on purpose: if Interact and Pick Up are both on E, both still work
 			BindAction(actionName, keyCode)
 		end
 	end
